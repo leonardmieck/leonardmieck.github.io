@@ -75,7 +75,7 @@ h2.big{font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-s
 /* the photo that flies into the bar */
 .morph{position:fixed;left:0;top:0;z-index:30;overflow:hidden;background:var(--mist);will-change:transform,width,height;pointer-events:none;box-shadow:0 30px 60px -30px rgba(10,31,68,.35)}
 .morph.docked{pointer-events:auto;cursor:pointer;box-shadow:none}
-.morph img.face{opacity:0;object-position:50% 50%}
+.morph img{inset:auto;left:0;top:0;width:auto;height:auto;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
 .js.motion .slot{background:transparent}
 .js.motion .slot img{visibility:hidden}
 
@@ -343,10 +343,13 @@ footer a:hover{color:var(--ink)}
   const slot = document.getElementById('slot'), markSlot = document.getElementById('markSlot');
   const morph = document.createElement('a');
   morph.className = 'morph'; morph.href = '#top'; morph.setAttribute('aria-hidden', 'true'); morph.tabIndex = -1;
-  morph.innerHTML = slot.innerHTML + '<img class="face" src="img/leonard-face.webp" alt="">';
+  morph.innerHTML = slot.innerHTML;
   morph.querySelector('img').alt = '';
   document.body.appendChild(morph);
-  const face = morph.querySelector('.face');
+  const pic = morph.querySelector('img');
+  // where the face sits in the photo (share of width / height): the photo zooms into it while it flies up
+  const FACE = { x: .24, y: .056, w: .55 };
+
 
   const rows = [...document.querySelectorAll('.row')];
   const ticker = document.querySelector('.ticker');
@@ -377,7 +380,10 @@ footer a:hover{color:var(--ink)}
     morph.style.width = w + 'px'; morph.style.height = h + 'px';
     morph.style.transform = `translate3d(${x}px,${top}px,0)`;
     morph.style.borderRadius = lerp(28, 12, e) + 'px';
-    face.style.opacity = clamp((t - .5) / .4);
+    // one image, zooming continuously from the full portrait to the face (no crossfade)
+    const iw = lerp(w, w / FACE.w, e);
+    pic.style.width = S.w + 'px'; pic.style.height = S.w * 1.25 + 'px';
+    pic.style.transform = `translate3d(${-FACE.x * iw * e}px,${-FACE.y * iw * 1.25 * e}px,0) scale(${iw / S.w})`;
     morph.classList.toggle('docked', t >= 1);
     bar.classList.toggle('solid', y > 24);
     bar.classList.toggle('docked', t > .9);
@@ -396,6 +402,26 @@ footer a:hover{color:var(--ink)}
     // CV page
     const c = progress(cvband);
     paper.style.transform = `translate3d(0,${(1 - c) * 120 - 40}px,0) rotate(${lerp(9, -4, c)}deg)`;
+  }
+
+  // smooth wheel / trackpad scrolling: the page glides to where the wheel points (frame-rate independent)
+  let target = scrollY, cur = scrollY, gliding = false, last = 0;
+  const maxY = () => root.scrollHeight - innerHeight;
+  addEventListener('wheel', ev => {
+    if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;     // keep pinch-zoom and sideways gestures native
+    ev.preventDefault();
+    const dy = ev.deltaMode === 1 ? ev.deltaY * 40 : ev.deltaMode === 2 ? ev.deltaY * innerHeight : ev.deltaY;
+    if (!gliding) cur = target = scrollY;
+    target = clamp(target + dy, 0, maxY());
+    if (!gliding) { gliding = true; last = performance.now(); requestAnimationFrame(glide); }
+  }, { passive: false });
+  function glide(now) {
+    if (Math.abs(scrollY - cur) > 2) { gliding = false; return; }   // a link, key or scrollbar moved the page: let it win
+    const k = 1 - Math.pow(.9, (now - last) / 16.7); last = now;
+    cur += (target - cur) * k;
+    if (Math.abs(target - cur) < .4) { cur = target; gliding = false; }
+    scrollTo({ top: cur, behavior: 'instant' });
+    if (gliding) requestAnimationFrame(glide);
   }
 
   let queued = false;
