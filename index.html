@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonard Mieck</title>
+<meta name="description" content="Leonard Mieck, MSc Marketing Management at ESADE Business School, Barcelona. Experience, CV and LinkedIn.">
+<meta property="og:title" content="Leonard Mieck">
+<meta property="og:description" content="MSc Marketing Management at ESADE Business School, Barcelona.">
+<meta property="og:image" content="https://leonardmieck.github.io/img/og.jpg">
+<meta property="og:url" content="https://leonardmieck.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B3FA8'/><text x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'>LM</text></svg>">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/leonard.webp" as="image">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:"Schibsted";src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --paper:#fff; --ink:#0A1F44; --blue:#0B3FA8; --blue-d:#082F80; --mist:#F1F4F9; --line:#DCE2EC; --muted:#5A6478;
+  --pad:clamp(20px,5vw,64px); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 "Schibsted",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-d);box-shadow:0 12px 28px -12px rgba(11,63,168,.7)}
+.btn.soft{background:var(--mist)}
+.btn.soft:hover{background:#E4E9F2}
+.btn.white{background:#fff;color:var(--blue)}
+.btn.white:hover{box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
+.btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+h2.big{font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:.95;letter-spacing:-.045em}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:72px;transition:background .35s,box-shadow .35s}
+.bar.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;overflow:hidden;background:var(--mist);flex:none}
+.mark img{width:100%;height:100%;object-fit:cover}
+.js.motion .mark{visibility:hidden}
+.brand-name{font-weight:700;font-size:17px;letter-spacing:-.02em;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.bar.docked .brand-name{opacity:1;transform:none}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{font-size:15px;font-weight:500;padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--mist)}
+.nav a.cta{background:var(--blue);color:#fff;margin-left:8px}
+.nav a.cta:hover{background:var(--blue-d)}
+
+/* ---------- hero ---------- */
+.hero{min-height:min(100svh,880px);display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:clamp(32px,6vw,88px);align-items:center;padding-top:100px;padding-bottom:56px;position:relative}
+.slot{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--mist)}
+.slot img,.morph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero > div:nth-child(2){container-type:inline-size;min-width:0}
+.hero h1{font-weight:800;font-size:clamp(48px,10.5vw,150px);font-size:min(150px,24cqi);line-height:.86;letter-spacing:-.055em}
+.hero h1 span{display:block;white-space:nowrap}
+.role{margin-top:28px;font-size:clamp(18px,1.9vw,22px);line-height:1.4;max-width:24em}
+.role b{font-weight:600}
+.role span{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;width:26px;height:42px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.cue::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%,100%{opacity:0;transform:translateY(14px)}}
+
+/* the photo that flies into the bar */
+.morph{position:fixed;left:0;top:0;z-index:30;overflow:hidden;background:var(--mist);will-change:transform,width,height;pointer-events:none;box-shadow:0 30px 60px -30px rgba(10,31,68,.35)}
+.morph.docked{pointer-events:auto;cursor:pointer;box-shadow:none}
+.morph img.face{opacity:0;object-position:50% 50%}
+.js.motion .slot{background:transparent}
+.js.motion .slot img{visibility:hidden}
+
+/* ---------- experience ---------- */
+section{position:relative}
+.exp{padding:clamp(40px,6vw,88px) var(--pad) clamp(24px,4vw,48px)}
+.exp-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,56px)}
+.exp-head p{color:var(--muted);max-width:22em;font-size:17px}
+.jobs{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,2.4vw,28px)}
+.job{border-radius:28px;background:var(--mist);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.job:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(10,31,68,.45)}
+.logo-stage{height:clamp(200px,22vw,280px);display:grid;place-items:center;background:#fff;margin:10px;border-radius:20px;overflow:hidden}
+.logo-stage img{width:62%;height:44%;object-fit:contain;transition:transform .8s var(--ease)}
+.job:hover .logo-stage img{transform:scale(1.06)}
+.job-body{padding:22px 30px 30px;display:grid;gap:6px}
+.job-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.job h3{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.when{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.job p{color:#33425E;font-size:16px;max-width:38em}
+
+/* ---------- scrolling skills ---------- */
+.ticker{padding:clamp(40px,6vw,80px) 0;overflow:hidden}
+.row{display:flex;gap:.55em;white-space:nowrap;font-weight:800;font-size:clamp(44px,7.6vw,112px);letter-spacing:-.045em;line-height:1.02;will-change:transform}
+.row span{display:inline-flex;align-items:center;gap:.55em}
+.row span::after{content:"";width:.2em;height:.2em;border-radius:50%;background:var(--blue)}
+.row.b{color:#C9D3E4}
+.row.b span::after{background:#C9D3E4}
+
+/* ---------- education ---------- */
+.edu{padding:clamp(24px,4vw,56px) var(--pad) clamp(64px,8vw,112px)}
+.edu h2{margin-bottom:clamp(48px,6vw,80px)}
+.track{--g:clamp(20px,3vw,40px);position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.rail{position:absolute;left:56px;right:calc((100% - 2 * var(--g)) / 3 - 56px);top:56px;height:2px;background:var(--line);border-radius:2px}
+.rail i{position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(0);border-radius:2px}
+.stop{position:relative}
+.stop .tile{width:112px;height:112px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(10,31,68,.35);display:grid;place-items:center;position:relative;z-index:1}
+.stop .tile img{width:74%;height:52%;object-fit:contain}
+.stop .tile.round img{width:78%;height:78%}
+.stop .yr{margin-top:26px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stop h3{margin-top:4px;font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.stop p{margin-top:2px;color:var(--muted);font-size:16px}
+.stop.now .tile{box-shadow:0 0 0 2px var(--blue),0 18px 40px -20px rgba(11,63,168,.55)}
+
+/* ---------- CV band ---------- */
+.cvband{background:var(--blue);color:#fff;overflow:hidden}
+.cvband .wrap{display:grid;grid-template-columns:1fr minmax(260px,420px);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)}
+.cvband p{margin-top:22px;font-size:clamp(18px,1.8vw,21px);color:rgba(255,255,255,.78);max-width:24em}
+.cvband .actions{margin-top:36px}
+.paper{display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);will-change:transform;transition:box-shadow .4s}
+.paper:hover{box-shadow:0 60px 100px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.25)}
+.paper img{width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;object-position:top}
+
+/* ---------- connect ---------- */
+.connect .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(48px,6vw,80px)}
+.connect p.sub{margin-top:20px;color:var(--muted);font-size:clamp(18px,1.8vw,21px);max-width:22em}
+.qrrow{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px;border-radius:28px;background:var(--mist)}
+.qr{width:150px;height:150px;padding:12px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 40px -26px rgba(10,31,68,.4);flex:none}
+.qr img{width:100%;height:100%}
+.qrrow small{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+
+/* ---------- reveal on scroll ---------- */
+.js.motion .reveal{opacity:0;transform:translateY(36px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+.js.motion .reveal.in{opacity:1;transform:none;filter:none}
+.js.motion .hero h1 span,.js.motion .hero .role,.js.motion .hero .actions{animation:rise 1s var(--ease) both}
+.js.motion .hero h1 span+span{animation-delay:.08s}
+.js.motion .hero .role{animation-delay:.22s}
+.js.motion .hero .actions{animation-delay:.32s}
+.js.motion .morph{animation:settle 1.1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.js.motion .hero h1.split span{animation:none}
+.hero h1 i{display:inline-block;font-style:normal}
+.js.motion .hero h1.split i{animation:letter 1s var(--ease) both;animation-delay:calc(var(--i) * 32ms + 80ms)}
+@keyframes letter{from{opacity:0;transform:translateY(.5em) rotate(4deg)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@keyframes settle{from{opacity:0;clip-path:inset(12% 0 12% 0 round 28px)}to{clip-path:inset(0 round 0)}}
+
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-content:start;padding-top:88px;gap:24px;min-height:auto;padding-bottom:24px}
+  .slot{width:min(300px,70vw)}
+  .cue{display:none}
+  .exp-head{flex-direction:column;align-items:start}
+  .jobs{grid-template-columns:1fr}
+  .track{grid-template-columns:1fr;gap:40px}
+  .rail{left:55px;right:auto;top:56px;bottom:56px;width:2px;height:auto}
+  .rail i{transform-origin:top;transform:scaleY(0)}
+  .stop{display:grid;grid-template-columns:112px 1fr;column-gap:24px;align-items:center}
+  .stop .yr{margin-top:0}
+  .stop .tile{grid-row:span 3}
+  .cvband .wrap,.connect .wrap{grid-template-columns:1fr}
+  .cvband .paper{max-width:320px}
+  .nav a.hide-sm{display:none}
+}
+@media (max-width:420px){.brand-name{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Leonard Mieck, back to top">
+      <span class="mark" id="markSlot" aria-hidden="true"><img src="img/leonard-face.webp" alt="" width="192" height="192"></span>
+      <span class="brand-name">Leonard Mieck</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#education" class="hide-sm">Education</a>
+      <a href="Leonard-Mieck-CV.pdf" target="_blank" rel="noopener" class="hide-sm">CV</a>
+      <a href="https://www.linkedin.com/in/leonard-mieck-835912309" target="_blank" rel="noopener" class="cta">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="slot" id="slot">
+      <picture><source srcset="img/leonard.webp" type="image/webp"><img src="img/leonard.jpg" alt="Leonard Mieck" width="960" height="1200" fetchpriority="high"></picture>
+    </div>
+    <div>
+      <h1><span>Leonard</span><span>Mieck</span></h1>
+      <p class="role"><b>MSc Marketing Management</b><br><span>ESADE Business School, Barcelona</span></p>
+      <div class="actions">
+        <a class="btn blue" href="https://www.linkedin.com/in/leonard-mieck-835912309" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Connect on LinkedIn</a>
+        <a class="btn soft" href="Leonard-Mieck-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Download CV</a>
+      </div>
+    </div>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <section class="wrap exp" id="experience">
+    <div class="exp-head">
+      <h2 class="big reveal">Experience</h2>
+      <p class="reveal" style="--d:.1s">Brand and consumer marketing, from a global FMCG business to a Munich PR agency.</p>
+    </div>
+    <div class="jobs">
+      <article class="job reveal">
+        <div class="logo-stage"><img src="img/pmi.svg" alt="Philip Morris International" width="62" height="44"></div>
+        <div class="job-body">
+          <div class="job-top"><h3>Marketing Intern</h3></div>
+          <p>Philip Morris International, Oral Smokeless and eVapor. Market analysis and campaign KPIs inside a global FMCG business.</p>
+        </div>
+      </article>
+      <article class="job reveal" style="--d:.12s">
+        <div class="logo-stage"><img src="img/lovemark.png" alt="Lovemark PR" width="600" height="359"></div>
+        <div class="job-body">
+          <div class="job-top"><h3>PR and Social Media Intern</h3></div>
+          <p>LovemarkPR, Munich. Influencer strategy and seeding for GHD and Charlotte Tilbury.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ticker" aria-label="Focus areas">
+    <div class="row a" data-speed="-1"><span>Brand strategy</span><span>Consumer insight</span><span>Campaign KPIs</span><span>Brand strategy</span><span>Consumer insight</span><span>Campaign KPIs</span></div>
+    <div class="row b" data-speed="1" aria-hidden="true"><span>Influencer marketing</span><span>Market analysis</span><span>Social media</span><span>Influencer marketing</span><span>Market analysis</span><span>Social media</span></div>
+  </section>
+
+  <section class="wrap edu" id="education">
+    <h2 class="big reveal">Education</h2>
+    <div class="track" id="track">
+      <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+      <div class="stop reveal">
+        <div class="tile round"><img src="img/bis.png" alt="Bavarian International School" width="360" height="360"></div>
+        <div class="yr">2021 – 2023</div>
+        <h3>International Baccalaureate</h3>
+        <p>Bavarian International School</p>
+      </div>
+      <div class="stop reveal" style="--d:.12s">
+        <div class="tile"><img src="img/modul.svg" alt="Modul University Vienna" width="290" height="94"></div>
+        <div class="yr">2023 – 2026</div>
+        <h3>BSc International Management, with merit</h3>
+        <p>Modul University Vienna</p>
+      </div>
+      <div class="stop now reveal" style="--d:.24s">
+        <div class="tile"><img src="img/esade.png" alt="ESADE Business School" width="600" height="184"></div>
+        <div class="yr">2026 – 2027</div>
+        <h3>MSc Marketing Management</h3>
+        <p>ESADE Business School, Barcelona</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cvband" id="cv">
+    <div class="wrap">
+      <div>
+        <h2 class="big reveal">The full CV</h2>
+        <p class="reveal" style="--d:.1s">Every role, school and project on one page. Updated December 2026.</p>
+        <div class="actions reveal" style="--d:.2s">
+          <a class="btn white" href="Leonard-Mieck-CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download PDF</a>
+          <a class="btn line" href="Leonard-Mieck-CV.pdf" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+      </div>
+      <a class="paper" id="paper" href="Leonard-Mieck-CV.pdf" target="_blank" rel="noopener" aria-label="Open the CV">
+        <img src="img/cv-page.webp" alt="Preview of Leonard Mieck's CV" width="800" height="1130" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <section class="connect" id="connect">
+    <div class="wrap">
+      <div>
+        <h2 class="big reveal">Let's connect.</h2>
+        <p class="sub reveal" style="--d:.1s">Looking for graduate programmes in brand and marketing from July 2027. Message me on LinkedIn.</p>
+      </div>
+      <div class="qrrow reveal" style="--d:.2s">
+          <div class="qr"><img src="qr-linkedin.svg" alt="QR code for Leonard Mieck's LinkedIn profile"></div>
+          <div>
+            <a class="btn blue" href="https://www.linkedin.com/in/leonard-mieck-835912309" target="_blank" rel="noopener">Open LinkedIn</a>
+            <small>Or scan with your phone camera.</small>
+          </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Leonard Mieck, Barcelona</span>
+    <a href="Leonard-Mieck-CV.pdf" target="_blank" rel="noopener">Full CV</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('bar');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  // reveal on scroll
+  const io = 'IntersectionObserver' in window && motion ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  if (!motion) {
+    const solid = () => { bar.classList.toggle('solid', scrollY > 10); bar.classList.add('docked'); };
+    addEventListener('scroll', solid, { passive: true }); solid();
+    return;
+  }
+  root.classList.add('motion');
+
+  // name, letter by letter
+  const h1 = document.querySelector('.hero h1');
+  h1.setAttribute('aria-label', h1.textContent.trim().replace(/\s+/g, ' '));
+  let n = 0;
+  h1.querySelectorAll('span').forEach(sp => {
+    sp.setAttribute('aria-hidden', 'true');
+    sp.innerHTML = [...sp.textContent].map(ch => `<i style="--i:${n++}">${ch}</i>`).join('');
+  });
+  h1.classList.add('split');
+
+  // the hero photo, flying into the LM mark
+  const slot = document.getElementById('slot'), markSlot = document.getElementById('markSlot');
+  const morph = document.createElement('a');
+  morph.className = 'morph'; morph.href = '#top'; morph.setAttribute('aria-hidden', 'true'); morph.tabIndex = -1;
+  morph.innerHTML = slot.innerHTML + '<img class="face" src="img/leonard-face.webp" alt="">';
+  morph.querySelector('img').alt = '';
+  document.body.appendChild(morph);
+  const face = morph.querySelector('.face');
+
+  const rows = [...document.querySelectorAll('.row')];
+  const ticker = document.querySelector('.ticker');
+  const track = document.getElementById('track'), railFill = document.getElementById('railFill');
+  const paper = document.getElementById('paper'), cvband = document.getElementById('cv');
+  const heroText = document.querySelector('.hero > div:nth-child(2)');
+  const cue = document.querySelector('.cue');
+
+  let S, M, range, vh, vertical, TT, TH;
+  function measure() {
+    const r = slot.getBoundingClientRect(), m = markSlot.getBoundingClientRect();
+    S = { x: r.left, y: r.top + scrollY, w: r.width, h: r.height };
+    M = { x: m.left, y: m.top, w: m.width, h: m.height };
+    range = Math.max(260, S.h * .75);
+    heroText.style.transform = ''; const tr = heroText.getBoundingClientRect(); TT = tr.top + scrollY; TH = tr.height;
+    vh = innerHeight;
+    vertical = matchMedia('(max-width: 860px)').matches;
+    frame();
+  }
+  const progress = el => { const r = el.getBoundingClientRect(); return clamp((vh - r.top) / (vh + r.height)); };
+
+  function frame() {
+    const y = scrollY;
+    // morph
+    const t = clamp(y / range), e = ease(t);
+    const w = lerp(S.w, M.w, e), h = lerp(S.h, M.h, e);
+    const x = lerp(S.x, M.x, e), top = lerp(S.y - y, M.y, e);
+    morph.style.width = w + 'px'; morph.style.height = h + 'px';
+    morph.style.transform = `translate3d(${x}px,${top}px,0)`;
+    morph.style.borderRadius = lerp(28, 12, e) + 'px';
+    face.style.opacity = clamp((t - .5) / .4);
+    morph.classList.toggle('docked', t >= 1);
+    bar.classList.toggle('solid', y > 24);
+    bar.classList.toggle('docked', t > .9);
+    heroText.style.transform = `translate3d(0,${y * -.06}px,0)`;
+    heroText.style.opacity = clamp((TT + TH - y * 1.06 - 72) / (TH * .7));
+    cue.style.opacity = clamp(1 - y / 120);
+
+    // skills ticker moves with scroll
+    const p = progress(ticker);
+    rows.forEach(r => r.style.transform = `translate3d(${(r.dataset.speed > 0 ? -45 + p * 30 : -p * 30)}%,0,0)`);
+
+    // education rail draws as you scroll
+    const q = clamp((vh * .8 - track.getBoundingClientRect().top) / (track.offsetHeight + vh * .2));
+    railFill.style.transform = vertical ? `scaleY(${q})` : `scaleX(${q})`;
+
+    // CV page
+    const c = progress(cvband);
+    paper.style.transform = `translate3d(0,${(1 - c) * 120 - 40}px,0) rotate(${lerp(9, -4, c)}deg)`;
+  }
+
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  addEventListener('load', measure);
+  measure();
+})();
+</script>
+</body>
+</html>
